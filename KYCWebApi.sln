@@ -1,0 +1,48 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35728.132
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KYCWebApi", "KYCWebApi\KYCWebApi.csproj", "{B9FC9358-ABF0-497C-A99E-25FC2BC747F4}"
+EndProject
+Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "KYCDb", "KYCDb\KYCDb.sqlproj", "{1393FE3D-2797-4652-B332-67D016C570B1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KYCWebApi.DataAccess", "KYCWebApi.DataAccess\KYCWebApi.DataAccess.csproj", "{85027ED5-A262-444A-81FA-9F80AB5A9A90}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KYCWebApi.Models", "KYCWebApi.Models\KYCWebApi.Models.csproj", "{1D7FDDF1-748D-4902-B5B3-8C77D4D48EA1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KycMvc", "KycMvc\KycMvc.csproj", "{9843605B-BD20-4DA1-9B9D-AA1D2EB501F1}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B9FC9358-ABF0-497C-A99E-25FC2BC747F4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B9FC9358-ABF0-497C-A99E-25FC2BC747F4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B9FC9358-ABF0-497C-A99E-25FC2BC747F4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B9FC9358-ABF0-497C-A99E-25FC2BC747F4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1393FE3D-2797-4652-B332-67D016C570B1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1393FE3D-2797-4652-B332-67D016C570B1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1393FE3D-2797-4652-B332-67D016C570B1}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{1393FE3D-2797-4652-B332-67D016C570B1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1393FE3D-2797-4652-B332-67D016C570B1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1393FE3D-2797-4652-B332-67D016C570B1}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{85027ED5-A262-444A-81FA-9F80AB5A9A90}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{85027ED5-A262-444A-81FA-9F80AB5A9A90}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{85027ED5-A262-444A-81FA-9F80AB5A9A90}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{85027ED5-A262-444A-81FA-9F80AB5A9A90}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1D7FDDF1-748D-4902-B5B3-8C77D4D48EA1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1D7FDDF1-748D-4902-B5B3-8C77D4D48EA1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1D7FDDF1-748D-4902-B5B3-8C77D4D48EA1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1D7FDDF1-748D-4902-B5B3-8C77D4D48EA1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9843605B-BD20-4DA1-9B9D-AA1D2EB501F1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9843605B-BD20-4DA1-9B9D-AA1D2EB501F1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9843605B-BD20-4DA1-9B9D-AA1D2EB501F1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9843605B-BD20-4DA1-9B9D-AA1D2EB501F1}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

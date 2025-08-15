@@ -1,0 +1,160 @@
+﻿@model KYCCreateDTO
+
+<h2> Create KYC</h2>
+
+<form asp-action="Create" method="post">
+    <div class=" form-group mt-3">
+        <label asp-for="CustomerName" class="form-label"></label>
+        <input asp-for="CustomerName" class="form-control" />
+        <span asp-validation-for="CustomerName" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+    <label asp-for="DateOfBirth" class="form-label"></label>
+    <input asp-for="DateOfBirth" class="form-control" type="date" />
+        <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+    <label asp-for="PhoneNumber" class="form-label"></label>
+    <input asp-for="PhoneNumber" class="form-control"  />
+        <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+    <label asp-for="Gender" class="form-label"></label>
+    
+    <input type="radio" asp-for="Gender" value ="Male"/> Male
+    <input type="radio" asp-for="Gender" value="Female" /> Female
+      <span asp-validation-for="Gender" class="text-danger"></span>
+    </div>
+
+    <div class="container mt-3">
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label asp-for="ProvinceId" class="form-label">Province</label>
+                <select id="province" asp-for="ProvinceId" class="form-select" required></select>
+                <span asp-validation-for="ProvinceId" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="DistrictId" class="form-label">District</label>
+                <select id="district" asp-for="DistrictId" class="form-select" required></select>
+                <span asp-validation-for="DistrictId" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="MunicipalityId" class="form-label">Municipality</label>
+                <select id="municipality" asp-for="MunicipalityId" class="form-select" required></select>
+                    <span asp-validation-for="MunicipalityId" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <div class="col-md-4">
+                <label asp-for="WardId" class="form-label">Ward</label>
+                <select id="ward" asp-for="WardId" class="form-select" required></select>
+                <span asp-validation-for="WardId" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="ToleId" class="form-label">Tole</label>
+                <select id="tole" asp-for="ToleId" class="form-select" required></select>
+                <span asp-validation-for="ToleId" class="text-danger"></span>
+            </div>
+        </div>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Submit</button>
+
+
+    
+</form>
+
+<script>
+    
+    async function loadProvinces() {
+        let res = await fetch('/Kyc/GetAllProvince');
+        let data = await res.json();
+        let select = document.getElementById("province");
+        select.innerHTML = `<option value="">Select Province</option>`;
+        data.forEach(province => {
+            select.innerHTML += `<option value="${province.provinceId}">${province.provinceName}</option>`;
+        });
+    }
+
+    
+    async function loadDistricts(provinceId) {
+        let res = await fetch(`/Kyc/GetDistricts?provinceId=${provinceId}`);
+        let data = await res.json();
+        let select = document.getElementById("district");
+        select.innerHTML = `<option value="">Select District</option>`;
+        data.forEach(district => {
+            select.innerHTML += `<option value="${district.districtId}">${district.districtName}</option>`;
+        });
+
+        
+      
+    }
+
+    async function loadMunicipalities(districtId) {
+        let res = await fetch(`/Kyc/GetMunicipalities?districtId=${districtId}`);
+        let data = await res.json();
+        let select = document.getElementById("municipality");
+        select.innerHTML = `<option value="">Select Municipality</option>`;
+        data.forEach(m => {
+            select.innerHTML += `<option value="${m.municipalityId}">${m.municipalityName}</option>`;
+        });
+
+        
+    }
+
+    async function loadWards(municipalityId) {
+        let res = await fetch(`/Kyc/GetWards?municipalityId=${municipalityId}`);
+        let data = await res.json();
+        let select = document.getElementById("ward");
+        select.innerHTML = `<option value="">Select Ward</option>`;
+        data.forEach(w => {
+            select.innerHTML += `<option value="${w.wardId}">${w.wardNumber}</option>`;
+        });
+
+        
+    }
+
+    async function loadToles(wardId) {
+        let res = await fetch(`/Kyc/GetTole?wardId=${wardId}`);
+        let data = await res.json();
+        let select = document.getElementById("tole");
+        select.innerHTML = `<option value="">Select Tole</option>`;
+        data.forEach(t => {
+            select.innerHTML += `<option value="${t.toleId}">${t.toleName}</option>`;
+        });
+    }
+
+    
+    document.getElementById("province").addEventListener("change", function() {
+        loadDistricts(this.value);
+    });
+
+    document.getElementById("district").addEventListener("change", function() {
+        loadMunicipalities(this.value);
+    });
+
+    document.getElementById("municipality").addEventListener("change", function() {
+        loadWards(this.value);
+    });
+
+    document.getElementById("ward").addEventListener("change", function() {
+        loadToles(this.value);
+    });
+    
+    loadProvinces();
+
+    
+</script>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

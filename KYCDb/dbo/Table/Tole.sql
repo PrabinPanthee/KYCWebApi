@@ -1,0 +1,7 @@
+﻿CREATE TABLE [dbo].[Tole]
+(
+	[ToleId] INT NOT NULL PRIMARY KEY IDENTITY(1,1),
+	[WardId] INT NOT NULL FOREIGN KEY REFERENCES [dbo].[Ward]([WardId]),
+	[ToleName] NVARCHAR(50) NOT NULL,
+
+)

@@ -1,0 +1,9 @@
+﻿CREATE PROCEDURE [dbo].[spKYC_Delete]
+	@KycId INT
+	
+AS
+BEGIN
+	DELETE FROM dbo.KYC
+	WHERE KycId = @KycId;
+	
+END
